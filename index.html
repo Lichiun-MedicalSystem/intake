@@ -49,6 +49,9 @@
     padding: 36px 24px 28px;
     text-align: center;
     overflow: hidden;
+    /* 頁面底色的深色只到 280px；外語標題較長時標題區會超過，白字與語言鈕會落在淺底上看不見。
+       標題區自己帶同一段漸層（前 280px 與底色逐像素相同），超過的部分維持深色。 */
+    background: linear-gradient(180deg, var(--teal-600) 0, var(--teal-800) 280px);
   }
   .header::before {
     content: '';
@@ -875,14 +878,22 @@
   <div class="header">
     <img src="logo.png" alt="立群" class="logo-img">
     <h1>立群醫療體系</h1>
-    <p class="subtitle">請選擇您要辦理的項目</p>
+    <p class="subtitle" data-i18n="routerSubtitle">請選擇您要辦理的項目</p>
+    <div class="lang-selector">
+      <button class="lang-btn selected" data-lang="zh-Hant">繁體中文</button>
+      <button class="lang-btn" data-lang="en">English</button>
+      <button class="lang-btn" data-lang="vi">Tiếng Việt</button>
+      <button class="lang-btn" data-lang="th">ภาษาไทย</button>
+      <button class="lang-btn" data-lang="id">Indonesia</button>
+      <button class="lang-btn" data-lang="fil">Filipino</button>
+    </div>
   </div>
   <div class="visit-choices">
     <div class="visit-choice" id="routerIntake">
       <div class="visit-choice-icon new">📋</div>
       <div>
-        <div class="visit-choice-title">看診問診填寫</div>
-        <div class="visit-choice-desc">初診 / 複診，看診前填寫問診表</div>
+        <div class="visit-choice-title" data-i18n="routerIntakeTitle">看診問診填寫</div>
+        <div class="visit-choice-desc" data-i18n="routerIntakeDesc">初診 / 複診，看診前填寫問診表</div>
       </div>
     </div>
     <div class="visit-choice" id="routerHomecare">
@@ -909,6 +920,7 @@
       <button class="lang-btn" data-lang="vi">Tiếng Việt</button>
       <button class="lang-btn" data-lang="th">ภาษาไทย</button>
       <button class="lang-btn" data-lang="id">Indonesia</button>
+      <button class="lang-btn" data-lang="fil">Filipino</button>
     </div>
   </div>
   <div class="visit-choices">
@@ -1025,6 +1037,7 @@
       <button class="lang-btn" data-lang="vi">Tiếng Việt</button>
       <button class="lang-btn" data-lang="th">ภาษาไทย</button>
       <button class="lang-btn" data-lang="id">Indonesia</button>
+      <button class="lang-btn" data-lang="fil">Filipino</button>
     </div>
   </div>
 
@@ -1721,7 +1734,63 @@ const TRANSLATIONS = {
   labelAddress:'Alamat', phAddress:'Masukkan alamat',
   regNextBtn:'Lanjut: Formulir', regValidation:'⚠ Silakan isi nama dan nomor KTP',
 },
+'fil': {
+  pageTitle:'Lichiun Medical — Form ng Pasyente', subtitle:'Pakisagutan ang impormasyon sa ibaba upang matulungan ang doktor na maunawaan ang inyong pangangailangan',
+  sectionBasic:'Pangunahing Impormasyon', sectionSpecial:'Mga Espesyal na Kahilingan', sectionSymptoms:'Pakipili ang inyong mga sintomas', sectionOtherQ:'Iba Pang Katanungan',
+  labelClinic:'Room ng doktor', labelPatientId:'Numero ng pasyente', labelName:'Pangalan', labelHeight:'Taas', labelWeight:'Timbang',
+  optionalTag:'(opsyonal)', heightUnit:'(cm)', weightUnit:'(kg)', optSelect:'Pumili',
+  optClinic1:'Room 1', optClinic2:'Room 2', optClinic3:'Room 3',
+  phPatientId:'Ilagay ang numero kung mayroon', phName:'Ilagay ang inyong pangalan',
+  labelDocs:'Mga kailangang dokumento', optDiagnosis:'📄 Sertipiko ng diagnosis', optMedCert:'📄 Patunay ng pagpapakonsulta',
+  labelMedPref:'Gustong uri ng gamot', optPill:'💊 Tableta', optPowder:'🧂 Pulbos',
+  labelAllergy:'Allergy sa gamot', optNo:'Hindi', optAllergyYes:'⚠️ Oo', optYes:'Oo',
+  phAllergy:'Pangalan ng gamot na may allergy kayo',
+  labelOther:'Iba pa', optPregnancy:'🤰 Buntis',
+  catFever:'Lagnat / Panginginig', chipFever:'Lagnat', chipChills:'Panginginig (giniginaw)', chipAlternating:'Salit-salit na init at lamig',
+  labelDuration:'Ilang araw na?', durToday:'Nagsimula ngayong araw', dur1day:'1 araw', dur23days:'2-3 araw', dur46days:'4-6 araw', dur1week:'Mga 1 linggo', durOver1week:'Mahigit 1 linggo',
+  catENT:'Tainga, Ilong at Lalamunan', chipCough:'Ubo', chipSputum:'May plema', chipRunnyNose:'Tumutulong sipon', chipNasalDischarge:'Sipon', chipCongestion:'Baradong ilong', chipSoreThroat:'Masakit ang lalamunan', chipThroatTight:'Parang may bara sa lalamunan', chipSneezing:'Pagbahing', chipEarPain:'Masakit ang tainga', chipDizziness:'Pagkahilo', chipEpistaxis:'Pagdurugo ng ilong',
+  labelPhlegmColor:'Kulay ng plema', phlegmClear:'Malinaw', phlegmWhite:'Puti', phlegmYellow:'Dilaw', phlegmGreen:'Berde', phlegmBrown:'Kayumanggi', phlegmBloody:'May dugo',
+  labelMedicated:'Uminom na ba kayo ng gamot?', phEntMed:'Anong gamot? (hal., gamot sa sipon)',
+  catGI:'Tiyan at Bituka', chipAbdPain:'Sakit ng tiyan', chipNausea:'Pagduduwal', chipVomitSense:'Parang masusuka', chipDiarrhea:'Pagtatae', chipVomiting:'Pagsusuka', chipConstipation:'Hirap dumumi (tibi)', chipMelena:'Maitim na dumi', chipHematochezia:'May dugo sa dumi', chipHemorrhoids:'Almoranas',
+  phGiMed:'Anong gamot? (hal., antacid, gamot sa pagtatae)',
+  catChronic:'Mga pangmatagalang sakit', chipHypertension:'High blood (altapresyon)', chipDiabetes:'Diabetes', chipHyperlipidemia:'Mataas na kolesterol', chipGout:'Gout', chipThyroid:'Thyroid', chipOther:'Iba pa', phChronicOther:'Pakisulat ang iba pang sakit',
+  catOtherReq:'Iba pang kahilingan', chipCheckup:'Check-up / Blood test', chipWeightLoss:'Pagpapapayat', chipSkin:'Problema sa balat', chipInsomnia:'Hirap makatulog', chipTravel:'Konsultasyon sa paglalakbay', chipQuitSmoking:'Pagtigil sa paninigarilyo', chipChronicRx:'Reseta para sa maintenance na gamot', chipAutonomic:'Problema sa autonomic nerves', chipVaccine:'Bakuna', phVaccine:'Anong uri ng bakuna',
+  phOtherNotes:'Kung may iba pa kayong gustong sabihin sa doktor, isulat dito',
+  btnSubmit:'Ipasa', btnSubmitting:'Ipinapasa...',
+  footer:'Lichiun Medical © 2026 — Ang inyong datos ay para lamang sa pagbisitang ito',
+  tyTitle:'Naipasa na ang form', tyMsg:'Salamat po!<br>Babasahin ng doktor ang inyong impormasyon bago ang konsultasyon',
+  screeningTitle:'🏥 Impormasyon sa Libreng Health Screening', thItem:'Screening', thTarget:'Para kanino', thFreq:'Dalas',
+  screeningCTA:'📋 Kung kwalipikado kayo, magtanong po sa front desk', btnNext:'📝 Susunod na pasyente',
+  validationName:'⚠ Pakilagay ang pangalan',
+  visitNew:'Bagong Pasyente — Unang Bisita', visitNewDesc:'Sagutan ang personal na impormasyon + form',
+  visitReturn:'Dati nang Pasyente', visitReturnDesc:'Dumiretso sa form',
+  consentHeader:'Abiso sa Pagkolekta ng Datos', consentSubtitle:'Personal Data Collection Notice',
+  consentDecline:'Hindi sumasang-ayon', consentAgree:'Nabasa ko at sumasang-ayon ako',
+  regHeader:'Rehistrasyon ng Bagong Pasyente', regSubtitle:'Pakisagutan ang inyong detalye para sa rehistrasyon',
+  regSectionTitle:'Personal na Impormasyon',
+  labelRegName:'Buong pangalan', phRegName:'Ilagay ang pangalan',
+  labelNationalId:'Numero ng ID (ARC)', phNationalId:'hal.: A123456789',
+  labelBirthday:'Petsa ng kapanganakan',
+  labelPhone:'Telepono', phPhone:'hal.: 0912-345-678',
+  labelAddress:'Tirahan', phAddress:'Ilagay ang inyong tirahan',
+  regNextBtn:'Susunod: Form ng pasyente', regValidation:'⚠ Pakilagay ang pangalan at ID number',
+},
 };
+// 個資告知是法律文字：菲律賓文版沿用英文原文（菲律賓正式文件通用英文），不放未經母語者核對的譯文。
+TRANSLATIONS.fil.consentTitle = TRANSLATIONS.en.consentTitle;
+TRANSLATIONS.fil.consentBody = TRANSLATIONS.en.consentBody;
+
+// 入口分流頁（問診／居家醫療）：外籍病患第一眼看到的畫面，要能先切語言。
+// 居家醫療申請表本身只有中文，那張卡片維持中文。
+const ROUTER_I18N = {
+  'zh-Hant': { routerSubtitle:'請選擇您要辦理的項目', routerIntakeTitle:'看診問診填寫', routerIntakeDesc:'初診 / 複診，看診前填寫問診表' },
+  'en':  { routerSubtitle:'Please choose a service', routerIntakeTitle:'Patient Intake Form', routerIntakeDesc:'New or returning patients — fill in before seeing the doctor' },
+  'vi':  { routerSubtitle:'Vui lòng chọn dịch vụ', routerIntakeTitle:'Phiếu khai bệnh', routerIntakeDesc:'Khám lần đầu / tái khám — điền trước khi gặp bác sĩ' },
+  'th':  { routerSubtitle:'กรุณาเลือกบริการ', routerIntakeTitle:'แบบฟอร์มผู้ป่วย', routerIntakeDesc:'ผู้ป่วยใหม่ / ผู้ป่วยเก่า — กรอกก่อนพบแพทย์' },
+  'id':  { routerSubtitle:'Silakan pilih layanan', routerIntakeTitle:'Formulir Pasien', routerIntakeDesc:'Pasien baru / lama — isi sebelum bertemu dokter' },
+  'fil': { routerSubtitle:'Pumili ng serbisyo', routerIntakeTitle:'Form ng Pasyente', routerIntakeDesc:'Bago o dati nang pasyente — sagutan bago magpatingin sa doktor' },
+};
+Object.keys(ROUTER_I18N).forEach(l => Object.assign(TRANSLATIONS[l], ROUTER_I18N[l]));
 
 let currentLang = 'zh-Hant';
 let BRANCH = '';
